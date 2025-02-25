@@ -1,0 +1,29 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: docker-liquibase-demo
+  profiles:
+    default: local
+  liquibase:
+    enabled: false
+    change-log: classpath:config/liquibase/main-changelog.yml
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: ${DATASOURCE_URL}
+    username: ${DATASOURCE_USERNAME}
+    password: ${DATASOURCE_PASSWORD}
+
+---
+
+spring:
+  config:
+    activate:
+      on-profile: local
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:5432/demo
+    username: app_user
+    password: password
+  liquibase:
+    enabled: true
