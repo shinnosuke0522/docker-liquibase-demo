@@ -1,11 +1,11 @@
 package com.github.shinnosuke0522.demo.dockerliquibase
 
+import com.github.shinnosuke0522.demo.dockerliquibase.config.postgresql.EnablePostgreSQLContainer
 import org.junit.jupiter.api.Test
 import org.springframework.boot.test.context.SpringBootTest
-import org.springframework.context.annotation.Import
 
-@Import(TestcontainersConfiguration::class)
 @SpringBootTest
+@EnablePostgreSQLContainer
 class DockerLiquibaseDemoApplicationTests {
 
     @Test

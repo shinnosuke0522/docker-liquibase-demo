@@ -12,9 +12,10 @@ class UserService(private val userRepository: UserRepository) {
             .orElseThrow { EntityNotFoundException() }
     }
 
-    fun registerUser(command: GenerateUserCommand) {
-        userRepository.save(
+    fun registerUser(command: GenerateUserCommand): Long {
+        val generatedUser = userRepository.save(
             User.initialize(command.username, command.birthdate)
         )
+        return generatedUser.id!!
     }
 }

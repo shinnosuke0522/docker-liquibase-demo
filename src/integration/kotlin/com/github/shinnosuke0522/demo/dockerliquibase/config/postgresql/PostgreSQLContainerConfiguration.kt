@@ -1,4 +1,4 @@
-package com.github.shinnosuke0522.demo.dockerliquibase
+package com.github.shinnosuke0522.demo.dockerliquibase.config.postgresql
 
 import org.springframework.boot.test.context.TestConfiguration
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection
@@ -7,12 +7,13 @@ import org.testcontainers.containers.PostgreSQLContainer
 import org.testcontainers.utility.DockerImageName
 
 @TestConfiguration(proxyBeanMethods = false)
-class TestcontainersConfiguration {
+class PostgreSQLContainerConfiguration {
 
     @Bean
     @ServiceConnection
     fun postgresContainer(): PostgreSQLContainer<*> {
-        return PostgreSQLContainer(DockerImageName.parse("postgres:latest"))
+        return PostgreSQLContainer(
+            DockerImageName.parse("postgres:latest")
+        ).withDatabaseName("demo")
     }
-
 }

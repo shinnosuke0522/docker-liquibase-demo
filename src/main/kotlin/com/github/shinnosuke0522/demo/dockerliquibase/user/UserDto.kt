@@ -5,15 +5,15 @@ import java.time.format.DateTimeFormatter
 data class UserDto(
     val code: String,
     val name: String,
-    val birthday: String,
+    val birthDate: String,
 ) {
     companion object {
         fun fromEntity(entity: User): UserDto {
-            val formatter = DateTimeFormatter.ISO_LOCAL_DATE_TIME
+            val formatter = DateTimeFormatter.ISO_LOCAL_DATE
             return UserDto(
                 code = entity.code,
-                name = entity.username,
-                birthday = entity.birthdate.format(formatter)
+                name = entity.name,
+                birthDate = entity.birthdate.format(formatter)
             )
         }
     }
